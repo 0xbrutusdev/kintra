@@ -1,0 +1,32 @@
+[workspace]
+resolver = "2"
+members = [
+    "kintra-core",
+    "human_registry",
+    "ecosystem_registry",
+    "reward_router",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "UNLICENSED"
+publish = false
+
+[workspace.dependencies]
+# Latest stable anchor-lang on crates.io at the time of writing (2.0.0 is still a release candidate).
+# anchor-spl: `token_2022` is enabled only because the `init` codegen for token accounts references
+# `anchor_spl::token_interface`; the reward router itself accepts the classic SPL Token program only.
+anchor-lang = "=1.2.2"
+anchor-spl = { version = "=1.2.2", default-features = false, features = ["token", "token_2022", "solana-v3"] }
+kintra-core = { path = "kintra-core" }
+
+[profile.release]
+overflow-checks = true
+lto = "fat"
+codegen-units = 1
+
+[profile.release.build-override]
+opt-level = 3
+incremental = false
+codegen-units = 1

@@ -1,0 +1,35 @@
+# KINTRA on-chain programs — Anchor workspace.
+#
+# NOT VALIDATED: the Anchor CLI was not available when this file was written, so it has never
+# been parsed by `anchor build` / `anchor test`. Treat it as a starting point.
+#
+# Every program ID below is a PLACEHOLDER — not deployed. Nothing here targets mainnet, and no
+# [programs.mainnet] section may be added before the deployment gates in README.md are met.
+
+[toolchain]
+anchor_version = "1.2.2"
+
+[features]
+resolution = true
+skip-lint = false
+
+[workspace]
+members = ["human_registry", "ecosystem_registry", "reward_router"]
+
+[programs.localnet]
+# PLACEHOLDER — not deployed
+human_registry = "CYNZWLjYuG9wELXApn9RJTVCohPnrmiaf1RjrstxPrVj"
+# PLACEHOLDER — not deployed
+ecosystem_registry = "A9pFU1rtaJvpxv53TwLGZeCuDCSpKYKnNbuFvKiUewnK"
+# PLACEHOLDER — not deployed
+reward_router = "G9vQa6tN29RqdbLYCCxsT9WXnoXfA4TR7iQSUV5Efs4S"
+
+[registry]
+url = "https://api.apr.dev"
+
+[provider]
+cluster = "localnet"
+wallet = "~/.config/solana/id.json"
+
+[scripts]
+test = "npx ts-mocha -p ./tests/tsconfig.json -t 1000000 \"tests/**/*.ts\""

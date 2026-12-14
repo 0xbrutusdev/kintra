@@ -1,0 +1,137 @@
+@import 'tailwindcss';
+
+/*
+ * KINTRA design tokens (spec 07 §1): near-black base, restrained iris accent, silver/slate
+ * surfaces, green/red reserved for market direction. Use the semantic utilities below
+ * (bg-surface-1, text-muted, border-line, text-up …) — never raw hex in components.
+ */
+@theme {
+  --color-ink: #09090b;
+  --color-surface-1: #0f0f13;
+  --color-surface-2: #15151a;
+  --color-surface-3: #1c1c23;
+  --color-surface-4: #25252e;
+  --color-line: #23232b;
+  --color-line-strong: #33333e;
+
+  --color-fg: #ededf2;
+  --color-silver: #c5c7d3;
+  --color-muted: #9c9cab;
+  --color-subtle: #6a6a78;
+
+  --color-iris: #8f7ff7;
+  --color-iris-strong: #a99bff;
+  --color-iris-deep: #5b4bd6;
+  --color-iris-wash: #8f7ff71f;
+
+  --color-up: #3fcf8e;
+  --color-up-wash: #3fcf8e1a;
+  --color-down: #f2636f;
+  --color-down-wash: #f2636f1a;
+  --color-warn: #e6b455;
+  --color-warn-wash: #e6b4551a;
+  --color-info: #6aa8f9;
+  --color-info-wash: #6aa8f91a;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, 'SF Mono', monospace;
+  --font-display: var(--font-display-serif), 'Iowan Old Style', Georgia, serif;
+
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+
+  --shadow-pop: 0 18px 50px -12px #000000cc, 0 0 0 1px #ffffff0a;
+  --shadow-glow: 0 0 0 1px #8f7ff740, 0 8px 40px -12px #8f7ff766;
+
+  --animate-fade-in: fade-in 0.25s ease-out both;
+  --animate-rise: rise 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-pulse-dot: pulse-dot 1.8s ease-in-out infinite;
+  --animate-flash-up: flash-up 0.9s ease-out;
+  --animate-flash-down: flash-down 0.9s ease-out;
+  --animate-dash: dash 1.2s linear infinite;
+  --animate-shimmer: shimmer 1.6s linear infinite;
+
+  @keyframes fade-in { from { opacity: 0 } to { opacity: 1 } }
+  @keyframes rise { from { opacity: 0; transform: translateY(6px) } to { opacity: 1; transform: none } }
+  @keyframes pulse-dot { 0%, 100% { opacity: 1 } 50% { opacity: 0.35 } }
+  @keyframes flash-up { from { background-color: #3fcf8e33 } to { background-color: transparent } }
+  @keyframes flash-down { from { background-color: #f2636f33 } to { background-color: transparent } }
+  @keyframes dash { to { stroke-dashoffset: -24 } }
+  @keyframes shimmer { from { background-position: 200% 0 } to { background-position: -200% 0 } }
+}
+
+@layer base {
+  html { color-scheme: dark; }
+  body {
+    background: var(--color-ink);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    font-feature-settings: 'cv11', 'ss01';
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection { background: #8f7ff755; }
+  * { border-color: var(--color-line); }
+  :focus-visible { outline: 2px solid var(--color-iris-strong); outline-offset: 2px; border-radius: 4px; }
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-thumb { background: var(--color-surface-4); border-radius: 8px; border: 2px solid var(--color-ink); }
+  ::-webkit-scrollbar-track { background: transparent; }
+}
+
+@layer components {
+  /* A grid with no column template gets one implicit `auto` column, which grows
+     to its content's min-content (wide tables, nowrap tab rows) and pushes the
+     page sideways on phones. Default to one shrinkable column; any grid-cols-*
+     utility (utilities layer) still wins. */
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  /* numeric text: tabular, monospaced — use on every price/amount */
+  .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+  /* small uppercase section label */
+  .eyebrow { font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-subtle); font-weight: 500; }
+  /* editorial display type for human names and page titles */
+  .display { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.015em; line-height: 1.02; }
+  .panel { background: var(--color-surface-1); border: 1px solid var(--color-line); border-radius: var(--radius-lg); }
+  .panel-raised { background: var(--color-surface-2); border: 1px solid var(--color-line); border-radius: var(--radius-md); }
+  .hairline { height: 1px; background: linear-gradient(90deg, transparent, var(--color-line-strong), transparent); }
+  .skeleton {
+    background: linear-gradient(90deg, var(--color-surface-2) 25%, var(--color-surface-3) 37%, var(--color-surface-2) 63%);
+    background-size: 400% 100%; animation: var(--animate-shimmer); border-radius: var(--radius-sm);
+  }
+  /* subtle page backdrop: one restrained iris bloom, no memecoin gradients */
+  .backdrop-bloom {
+    background:
+      radial-gradient(900px 420px at 78% -8%, #8f7ff714, transparent 70%),
+      radial-gradient(700px 380px at 8% 0%, #6aa8f90a, transparent 70%);
+  }
+  .grid-faint {
+    background-image: linear-gradient(#ffffff05 1px, transparent 1px), linear-gradient(90deg, #ffffff05 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  .data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .data-table th { text-align: left; font-weight: 500; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-subtle); padding: 8px 12px; border-bottom: 1px solid var(--color-line); white-space: nowrap; }
+  .data-table td { padding: 10px 12px; border-bottom: 1px solid var(--color-line); vertical-align: middle; }
+  .data-table tbody tr:last-child td { border-bottom: 0; }
+  .data-table tbody tr { transition: background-color 0.12s; }
+  .data-table tbody tr:hover { background: var(--color-surface-2); }
+  .data-table .r { text-align: right; }
+  .input {
+    width: 100%; background: var(--color-surface-2); border: 1px solid var(--color-line-strong); border-radius: var(--radius-sm);
+    padding: 8px 10px; font-size: 13.5px; color: var(--color-fg); transition: border-color 0.12s, box-shadow 0.12s;
+  }
+  .input::placeholder { color: var(--color-subtle); }
+  .input:focus { outline: none; border-color: var(--color-iris); box-shadow: 0 0 0 3px var(--color-iris-wash); }
+  .label { display: block; font-size: 12px; color: var(--color-muted); margin-bottom: 6px; font-weight: 500; }
+}
+
+/* Reduced motion: honoured from the OS setting and from the in-app toggle (html[data-motion="reduced"]) */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+}
+html[data-motion='reduced'] *, html[data-motion='reduced'] *::before, html[data-motion='reduced'] *::after {
+  animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important;
+}

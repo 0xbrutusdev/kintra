@@ -1,0 +1,34 @@
+{
+  "name": "@kintra/web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "start": "next start -p 3000",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@kintra/shared": "*",
+    "@tanstack/react-query": "^5.0.0",
+    "clsx": "^2.1.1",
+    "d3-force": "^3.0.0",
+    "geist": "^1.3.0",
+    "lightweight-charts": "^5.4.0",
+    "lucide-react": "latest",
+    "next": "^16.5.1",
+    "radix-ui": "latest",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/d3-force": "^3.0.0",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "tailwindcss": "^4.3.5",
+    "vitest": "^5.1.2"
+  }
+}

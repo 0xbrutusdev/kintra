@@ -1,0 +1,20 @@
+{
+  "name": "kintra",
+  "private": true,
+  "version": "0.1.0",
+  "description": "KINTRA — where humans become ecosystems. Human-powered token launch, discovery and trading network (localnet simulation build).",
+  "workspaces": ["packages/*", "apps/*"],
+  "scripts": {
+    "dev": "concurrently -n api,web -c magenta,cyan \"npm run dev -w @kintra/api\" \"npm run dev -w @kintra/web\"",
+    "dev:api": "npm run dev -w @kintra/api",
+    "dev:web": "npm run dev -w @kintra/web",
+    "test": "npm run test --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "reset": "node -e \"require('fs').rmSync('apps/api/.data',{recursive:true,force:true})\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0",
+    "typescript": "~5.9.0"
+  },
+  "engines": { "node": ">=22" }
+}
